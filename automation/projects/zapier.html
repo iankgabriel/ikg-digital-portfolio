@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Zaps built with Paths, Filters, and Code by Zapier, each with before-and-after results.">
+<meta name="description" content="Zaps for client onboarding, video revision tracking, and AI image and video generation, built with Paths, loops, and error handling.">
 <link rel="canonical" href="https://www.ikgdigital.com/automation/projects/zapier">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IKG Digital">
 <meta property="og:url" content="https://www.ikgdigital.com/automation/projects/zapier">
 <meta property="og:title" content="Zapier Automations · Ian Kennedy Gabriel">
-<meta property="og:description" content="Zaps built with Paths, Filters, and Code by Zapier, each with before-and-after results.">
+<meta property="og:description" content="Zaps for client onboarding, video revision tracking, and AI image and video generation, built with Paths, loops, and error handling.">
 <meta property="og:image" content="https://www.ikgdigital.com/og-image-v3-sm.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Ian Kennedy Gabriel, Video Editor and AI Automation Specialist, www.ikgdigital.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zapier Automations · Ian Kennedy Gabriel">
-<meta name="twitter:description" content="Zaps built with Paths, Filters, and Code by Zapier, each with before-and-after results.">
+<meta name="twitter:description" content="Zaps for client onboarding, video revision tracking, and AI image and video generation, built with Paths, loops, and error handling.">
 <meta name="twitter:image" content="https://www.ikgdigital.com/og-image-v3-sm.png">
 <title>Zapier Automations · Ian Kennedy Gabriel</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap">
@@ -313,6 +313,19 @@ html.is-scrolling::-webkit-scrollbar-thumb { background-color: var(--border-stro
 .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--border); }
 .modal-close { background: none; border: none; color: var(--text-secondary); font-size: 22px; cursor: pointer; line-height: 1; }
 .modal-body { overflow: auto; padding: 24px; display: flex; flex-direction: column; gap: 26px; }
+.shot-viewer { display: flex; flex-direction: column; gap: 12px; }
+.shot-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 600; color: var(--text-secondary); }
+.shot-cap-text { text-wrap: balance; }
+.shot-count { font-size: 12px; font-weight: 500; color: var(--text-faint); white-space: nowrap; }
+.shot-stage { position: relative; }
+.shot-stage img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.shot-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.55); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+.shot-arrow:hover, .shot-arrow:focus-visible { background: rgba(0,0,0,.85); }
+.shot-prev { left: 10px; } .shot-next { right: 10px; }
+.shot-dots { display: flex; justify-content: center; gap: 8px; }
+.shot-dot { width: 9px; height: 9px; padding: 0; border: none; border-radius: 50%; background: var(--border-strong); cursor: pointer; }
+.shot-dot.on { background: var(--text-secondary); }
+@media (max-width: 600px) { .shot-arrow { width: 34px; height: 34px; } .shot-prev { left: 6px; } .shot-next { right: 6px; } }
 .ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
 .ba-box { border-radius: 14px; padding: 26px 28px; display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 14px; align-content: start; }
 #modal-before, #modal-after { display: contents; }
@@ -1252,7 +1265,7 @@ p { text-wrap: pretty; }
       <div class="grid-4">
         <div class="card fade-up">
           <div style="font-weight:600; font-size:17px; min-height:46px; display:flex; align-items:center;">Lead Qualification &amp; Routing</div>
-          <div class="card-desc">New leads are sorted by intent and sent to the right person or follow-up sequence right away.</div>
+          <div class="card-desc">New leads are sorted by intent and sent to the right person or follow‑up sequence right away.</div>
         </div>
         <div class="card fade-up">
           <div style="font-weight:600; font-size:17px; min-height:46px; display:flex; align-items:center;">AI Customer Support</div>
@@ -1264,7 +1277,7 @@ p { text-wrap: pretty; }
         </div>
         <div class="card fade-up">
           <div style="font-weight:600; font-size:17px; min-height:46px; display:flex; align-items:center;">Custom Integrations</div>
-          <div class="card-desc">Small custom scripts, built with Claude Code, for the jobs drag-and-drop tools can't handle.</div>
+          <div class="card-desc">Small custom scripts, built with Claude Code, for the jobs drag‑and‑drop tools can't handle.</div>
         </div>
       </div>
     </div>
@@ -1420,10 +1433,10 @@ p { text-wrap: pretty; }
           I'm a video editor with eight years of experience editing AI videos, UGC, ads, and podcasts for agencies and brands, including a stretch as Head of Production, leading recording, design, and client calls for a creative team.
         </p>
         <p style="font-size:17px; line-height:1.7; color:var(--text-body); max-width:640px;">
-          Most of my recent work mixes AI with real footage. I build talking-head videos with HeyGen avatars and ElevenLabs voices, add AI B-roll to creator ads, and cut long podcast episodes into short clips for social. Much of it ran as paid ads, so every edit is built to grab attention early, hold it to the end, and work with the sound off.
+          Most of my recent work mixes AI with real footage. I build talking‑head videos with HeyGen avatars and ElevenLabs voices, add AI B‑roll to creator ads, and cut long podcast episodes into short clips for social. Much of it ran as paid ads, so every edit is built to grab attention early, hold it to the end, and work with the sound off.
         </p>
         <p style="font-size:17px; line-height:1.7; color:var(--text-body); max-width:640px;">
-          I also build automations for small teams, and it shows in how I work: organized project files, clear handoffs, and on-time delivery.
+          I also build automations for small teams, and it shows in how I work: organized project files, clear handoffs, and <span style="white-space:nowrap">on‑time</span> delivery.
         </p>
       </div>
     </div>
@@ -1435,11 +1448,11 @@ p { text-wrap: pretty; }
       <div class="grid-4">
         <div class="card fade-up">
           <div style="font-weight:600; font-size:17px; min-height:46px; display:flex; align-items:center;">AI Videos</div>
-          <div class="card-desc">Avatar and cloned-voice videos that look and sound natural, from script to final cut.</div>
+          <div class="card-desc">Avatar and cloned‑voice videos that look and sound natural, from script to final cut.</div>
         </div>
         <div class="card fade-up">
           <div style="font-weight:600; font-size:17px; min-height:46px; display:flex; align-items:center;">UGC</div>
-          <div class="card-desc">Creator footage cut into ads that hold attention, with AI B-roll or product shots where they help.</div>
+          <div class="card-desc">Creator footage cut into ads that hold attention, with AI B‑roll or product shots where they help.</div>
         </div>
         <div class="card fade-up">
           <div style="font-weight:600; font-size:17px; min-height:46px; display:flex; align-items:center;">Feed Ads</div>
@@ -1561,7 +1574,7 @@ p { text-wrap: pretty; }
       </a>
       <a href="https://www.linkedin.com/in/ian-kennedy-gabriel/" target="_blank" rel="noopener" class="contact-row">
         <div class="contact-row-head"><div class="contact-icon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9h4v2c1-1.5 2.5-2 4-2 3 0 5 2 5 6v6h-4v-6c0-1.5-1-2.5-2.5-2.5S14 13.5 14 15v6h-4V9z"/></svg></div><div style="font-size:15px; font-weight:600; color:var(--text-secondary);">LinkedIn</div></div>
-        <div class="contact-value">linkedin.com/in/ian-kennedy-gabriel</div>
+        <div class="contact-value">linkedin.com/in/<wbr>ian‑kennedy‑gabriel</div>
       </a>
     </div>
   </div>
@@ -1622,13 +1635,46 @@ var PLATFORM_DATA = {
   make: {
     name: 'Make',
     logo: '/assets/img/aeac9ffdc445.webp',
-    intro: "Three workflows built in Make, using Routers for branching and the Iterator and Aggregator pair to combine data from more than one source.",
+    intro: "Six scenarios built in Make, from Router branching and the Iterator and Aggregator pair to multi‑scenario AI pipelines that track long‑running jobs in a Data Store.",
     projects: [
+      {
+        title: "AI Art Director",
+        desc: "The Drive‑folder Art Director rebuilt in Make as two scenarios: one plans each project on a schedule, and one reacts to Magnific's updates as jobs finish.",
+        tools: ["Google Drive", "Google Gemini", "Magnific", "Data Store", "Webhooks", "Router", "Iterator", "JavaScript", "Google Sheets", "Slack"],
+        screenshots: [{"url": "/assets/img/80665192ba85.webp", "label": "Scheduled Project Planner"}, {"url": "/assets/img/b388385b4ff9.webp", "label": "Magnific Event Handler"}],
+        hasCaseStudy: true,
+        before: ["Every product photo had to be briefed, styled, and generated one at a time", "Someone had to judge which result was strong enough to turn into a video", "There was no record of what had been generated or what had failed"],
+        after: ["A scheduled scenario checks the project folders and starts any that are ready", "Magnific reports to a webhook as each job finishes, so nothing sits waiting", "No more than three jobs run at once, and Gemini picks the best image before the video starts"],
+        result: "Long‑running AI jobs are tracked across two scenarios without either one sitting idle",
+        caseStudy: "Make scenarios aren't built to wait for minutes at a time, so I split this one in two. The first runs on a schedule, finds project folders that have gone quiet, plans the styles with Gemini, and saves the plan to a Data Store as the run's state. An Already Started? check stops it from picking up the same folder twice. Magnific then calls the second scenario through a webhook whenever a job changes. That scenario loads the run, saves any new file, and decides the next step: start more jobs (never more than three at once), alert Slack about a failure, ask Gemini to pick the best image, or post the final report and clear the stored run."
+      },
+      {
+        title: "Creative Studio",
+        desc: "The Tally‑form Creative Studio rebuilt in Make, with an intake scenario and an events scenario that handles both Magnific's updates and the reviewer's video choice.",
+        tools: ["Tally", "Google Gemini", "Magnific", "Google Drive", "Data Store", "Webhooks", "Router", "JavaScript", "Gmail", "Slack", "Google Sheets"],
+        screenshots: [{"url": "/assets/img/52258919e577.webp", "label": "Tally Intake Scenario"}, {"url": "/assets/img/0f0eeba0657c.webp", "label": "Magnific & Reviewer Event Handler"}, {"url": "/assets/img/f05f75188c14.webp", "label": "Tally Request Form"}],
+        hasCaseStudy: true,
+        before: ["Every request meant back‑and‑forth to collect the brief and the photo", "A wrong upload was only noticed after time had been spent on it", "Choosing which images to turn into videos happened in scattered messages"],
+        after: ["Intake checks the form and photo, creates a shared folder, and starts the run", "One webhook scenario handles Magnific's updates and the reviewer's video choice", "The customer gets a files‑ready email when the run finishes"],
+        result: "Two scenarios share one run record, so the reviewer and the AI jobs stay in step",
+        caseStudy: "The events scenario has two kinds of callers: Magnific reporting on a job, and a reviewer opening or submitting the video choice form. A Router at the start tells them apart. Magnific only waits about 6 seconds for a webhook reply, so the scenario answers it first and does the slower work afterwards. The reviewer's form is served straight from the webhook, built from the run saved in the Data Store. If a job won't start, the scenario alerts Slack and skips it instead of stopping the whole run."
+      },
+      {
+        title: "Content Repurposer",
+        desc: "Turns one article or set of notes into drafts for LinkedIn, X, Instagram, and a newsletter, in the tone picked on a Tally form, then emails them back.",
+        tools: ["Tally", "Google Gemini", "Iterator", "Text Aggregator", "Router", "Error Handlers", "Gmail", "Slack", "Google Sheets"],
+        screenshots: [{"url": "/assets/img/3574cd281b86.webp", "label": "Repurposing Scenario"}, {"url": "/assets/img/e2533190a10c.webp", "label": "Tally Submission Form"}],
+        hasCaseStudy: true,
+        before: ["The same idea was rewritten by hand for every platform", "Posts often ran over a platform's length limit and needed another pass", "There was no record of what had been repurposed"],
+        after: ["One form submission produces a draft for each platform chosen", "Every draft is checked against its platform's limit, and long ones are flagged in Slack for trimming", "Each run is logged to a Google Sheet"],
+        result: "One piece of content becomes ready‑to‑edit drafts for every platform in one step",
+        caseStudy: "A filter stops submissions without enough text before any AI call runs. The first Gemini call returns structured JSON with one entry per platform, and an Iterator then writes each post with its own Gemini call, so a problem with one platform doesn't spoil the rest. Each Gemini step has its own error handler: the first one alerts Slack and retries, and a failed platform post is reported and skipped. Before anything is sent, a Router checks the drafts against their length limits. Drafts that fit go straight to email, and ones that need trimming also alert the team in Slack."
+      },
       {
         title: 'AI Inbox Triage & Routing',
         desc: "Reads every incoming message, labels it as Sales, Support, or Spam, then drafts a reply and posts it to the right Slack channel. Spam is filtered out before the reply step, so it never costs anything to process.",
         tools: ['Router', 'HTTP', 'Slack', 'Webhooks', 'Groq API', 'JSON'],
-        screenshots: [{ url: '/assets/img/26bc04e5e92e.webp', label: '' }],
+        screenshots: [{ url: '/assets/img/b6a5c4a33bd7.webp', label: 'AI Classifier & Router: Sales, Support, Spam' }],
         hasCaseStudy: true,
         before: ["Every message had to be opened before anyone knew if it mattered", "Sales inquiries sat in the same pile as promotional spam", "There was no way to see how much of the AI budget went to messages that didn't need a reply"],
         after: ["Each message is labeled the moment it arrives", "Only real inquiries get a drafted reply, and spam is simply logged", "One look at Slack shows what needs attention"],
@@ -1639,7 +1685,7 @@ var PLATFORM_DATA = {
         title: 'Invoice/Document Processing & Validation',
         desc: "Checks each incoming invoice against a Google Sheet of purchase orders, then marks it as approved, flags a price mismatch, or reports a missing PO.",
         tools: ['Google Sheets', 'Router', 'Filters', 'Webhooks', 'JSON'],
-        screenshots: [{ url: '/assets/img/e433a447e090.webp', label: '' }],
+        screenshots: [{ url: '/assets/img/4b3e5354e3d0.webp', label: 'PO Lookup & Router: Valid, Discrepancy, Missing' }],
         hasCaseStudy: true,
         before: ["Someone compared every invoice to its PO by hand", "Mismatches were only caught if someone happened to notice", "There was no record of what got approved or when"],
         after: ["Every invoice is checked against the sheet as soon as it arrives", "Mismatches are flagged in Slack right away", "Approved invoices are logged automatically"],
@@ -1647,10 +1693,10 @@ var PLATFORM_DATA = {
         caseStudy: "There's no AI in this one, and that was on purpose. Matching an invoice to a PO is a lookup and a number comparison, and a Google Sheets search with a couple of filters handles that faster and for free. The part that took some testing was the invoice with no matching PO. Make doesn't treat an empty search result as an error, so without a separate check for it, those invoices would have slipped through without anyone being told."
       },
       {
-        title: 'Scheduled Multi-Source Reporting Pipeline',
+        title: 'Scheduled Multi‑Source Reporting Pipeline',
         desc: "Runs every morning, pulls data from two public APIs, combines it into one summary, logs it to a Google Sheet, and posts a short digest in Slack.",
         tools: ['Iterator', 'Aggregator', 'Google Sheets', 'HTTP', 'Scheduling', 'Slack', 'Tools (Set Variable)'],
-        screenshots: [{ url: '/assets/img/3e6acf7104ec.webp', label: '' }],
+        screenshots: [{ url: '/assets/img/2e64950267bc.webp', label: 'Scheduled Fetch, Combine, Log & Post' }],
         hasCaseStudy: true,
         before: ["Checking two different websites by hand every morning", "No record of what the numbers looked like yesterday", "On a busy day, the check was easy to forget"],
         after: ["Weather and crypto prices are pulled automatically at 9am", "Each day's numbers are logged, building a history over time", "A short digest lands in Slack without anyone asking for it"],
@@ -1662,13 +1708,46 @@ var PLATFORM_DATA = {
   n8n: {
     name: 'n8n',
     logo: '/assets/img/3f8568b359af.webp',
-    intro: "Three workflows built in n8n, starting with simple routing and ending with an AI agent that answers questions from its own knowledge base.",
+    intro: "Six workflows built in n8n, from simple routing and an AI agent grounded in its own knowledge base to a voice AI receptionist and AI pipelines that generate images and video.",
     projects: [
       {
+        title: "Voice AI Receptionist",
+        desc: "An ElevenLabs voice agent answers calls for a demo home services company, offers open times from Google Calendar, books free estimate visits, and saves leads. n8n runs the tools behind the call and the follow‑up after it.",
+        tools: ["ElevenLabs", "Webhooks", "Google Calendar", "Airtable", "GoHighLevel API", "AI Agent", "Google Gemini", "Execute Workflow", "Slack", "Gmail"],
+        screenshots: [{"url": "/assets/img/304332acfcac.webp", "label": "Voice Tools: Live Call Webhooks"}, {"url": "/assets/img/c0bcc316456c.webp", "label": "Voice Post‑Call: Analysis & Follow‑up"}, {"url": "/assets/img/ec3ce45759ac.webp", "label": "Helper: Save Lead"}, {"url": "/assets/img/ad08bd6e7a44.webp", "label": "Helper: GHL Sync"}, {"url": "/assets/img/0a28be320c66.webp", "label": "Helper: Free Slots"}, {"url": "/assets/img/2b0f02a0f17b.webp", "label": "ElevenLabs: Agent"}, {"url": "/assets/img/7e31035b27e7.webp", "label": "ElevenLabs: Tools"}, {"url": "/assets/img/24fa10f3976f.webp", "label": "ElevenLabs: Analysis"}],
+        hasCaseStudy: true,
+        before: ["Calls that came in while the team was busy went unanswered", "Booking an estimate meant checking the calendar while the caller waited", "Call details were typed into the CRM by hand after hanging up"],
+        after: ["The voice agent reads out real open times and books the visit during the call", "Callers who don't want to book can leave their details as a lead", "After each call, an AI analyst sums it up, updates Airtable and GoHighLevel, and drafts a follow‑up email for approval in Slack"],
+        result: "Callers can book a visit or leave their details without waiting for a person, and the CRM updates itself after the call",
+        caseStudy: "The ElevenLabs agent has three tools, check_availability, book_appointment, and create_lead, and each one calls an n8n webhook. I kept the agent's rules strict: it says it's an AI, reads out at most three open times, never invents one, and only quotes price ranges from its knowledge base. Before booking, n8n checks that the slot is still free, and if it isn't, the agent is told so it can offer another. Saving the lead to Airtable, syncing it to GoHighLevel, and finding free slots are separate helper workflows, so the live tools and the post‑call flow share the same logic. After the call, ElevenLabs sends the transcript to a webhook, and its signature is verified before anything is trusted. A Gemini call analyst then sums up the call and updates the records, and any follow‑up email waits for a person to approve it in Slack."
+      },
+      {
+        title: "AI Art Director",
+        desc: "Drop product photos into a Google Drive folder and get styled images and a short video back. Gemini plans the styles, Magnific generates them, and Gemini picks the best image to animate.",
+        tools: ["Google Drive", "Google Gemini", "Magnific", "HTTP Request", "Code", "Switch", "Execute Workflow", "Google Sheets", "Slack"],
+        screenshots: [{"url": "/assets/img/5892850fa395.webp", "label": "Full Workflow Overview"}, {"url": "/assets/img/fe37879aec84.webp", "label": "Watch the Folder, Prepare & Plan"}, {"url": "/assets/img/3876a16de47f.webp", "label": "Generate, Pick the Best & Report"}],
+        hasCaseStudy: true,
+        before: ["Every product photo had to be briefed, styled, and generated one at a time", "Someone had to judge which result was strong enough to turn into a video", "There was no record of what had been generated or what had failed"],
+        after: ["Uploading photos to a folder is the only manual step", "Gemini plans up to three styles from the photos and the folder description, then picks the best image for the video", "Every file is saved to a Completed folder, logged in Sheets, and summed up in Slack"],
+        result: "A folder of product photos becomes finished images and a video without anyone briefing each step",
+        caseStudy: "The trigger was the first design question. Photos rarely arrive all at once, so instead of starting on the first upload, the workflow waits until the folder has been quiet for 5 minutes, with a 60‑minute cap so a slow upload can't hold it up forever. The folder description doubles as the creative brief, and if it's empty, Gemini chooses the direction from the photos. Because Gemini's plan drives everything after it, a Code step checks every answer and falls back to safe default prompts if the AI misfires. Magnific jobs take a while to finish, so a separate Wait for Task workflow tracks each one, and a failed job is logged and flagged in Slack instead of stopping the run."
+      },
+      {
+        title: "Creative Studio",
+        desc: "A customer describes what they want in a Tally form, with an optional reference photo, and gets AI images and short videos back in a shared Drive folder. A reviewer picks which images become videos in Slack.",
+        tools: ["Tally", "Google Gemini", "Magnific", "Google Drive", "Google Sheets", "Slack", "Gmail", "Switch", "Code"],
+        screenshots: [{"url": "/assets/img/51e4117415c8.webp", "label": "Full Workflow Overview"}, {"url": "/assets/img/4b97129c6d65.webp", "label": "Intake to Generation"}, {"url": "/assets/img/263da2b4adc6.webp", "label": "Reviewer Approval & Delivery"}, {"url": "/assets/img/f05f75188c14.webp", "label": "Tally Request Form"}],
+        hasCaseStudy: true,
+        before: ["Every request meant back‑and‑forth to collect the brief and the photo", "A wrong upload was only noticed after time had been spent on it", "Choosing which images to turn into videos happened in scattered messages"],
+        after: ["The form collects everything, and a bad upload gets an email straight back to the customer", "Gemini writes a prompt for each style, and the photo gets a background cutout when requested", "A reviewer picks the videos from a Slack message, and the customer gets a files‑ready email"],
+        result: "A form submission turns into delivered images and videos, with one human decision in the middle",
+        caseStudy: "I kept one human step on purpose. Video costs more to generate than images, so once the images are done, Slack sends a reviewer a choice form and the workflow waits for their answer before making any videos. If nothing is picked, the video step is skipped and reported. The intake is strict for the same reason: a wrong file or a form with nothing selected stops the run and emails the customer before any credits are spent. Like the Art Director, every Gemini prompt is checked and swapped for a default if it fails, and each Magnific job is tracked until it finishes or gets flagged."
+      },
+      {
         title: 'AI Inbox Triage & Routing',
-        desc: "The same labeling and routing idea as my Make version, rebuilt in n8n with a Switch node and its built-in Slack integration.",
+        desc: "The same labeling and routing idea as my Make version, rebuilt in n8n with a Switch node and its built‑in Slack integration.",
         tools: ['Webhook', 'Switch', 'Slack', 'Groq API', 'Edit Fields', 'JSON'],
-        screenshots: [{ url: '/assets/img/e740f0daa6cd.webp', label: '' }],
+        screenshots: [{ url: '/assets/img/d2d62b0ae8f5.webp', label: 'AI Classifier & Switch: Sales, Support, Spam' }],
         hasCaseStudy: true,
         before: ["Every message had to be opened before anyone knew if it mattered", "Sales inquiries sat in the same pile as promotional spam", "There was no way to see how much of the AI budget went to messages that didn't need a reply"],
         after: ["A Switch node sends each message down the right branch as soon as it arrives", "Only the Sales and Support branches generate a drafted reply", "Spam goes to Slack as a log entry, with no AI cost"],
@@ -1679,7 +1758,7 @@ var PLATFORM_DATA = {
         title: 'Invoice/Document Processing & Validation',
         desc: "Looks up each invoice in a Google Sheet of purchase orders and sends it down a Valid, Discrepancy, or Missing branch, including the case where no PO exists at all.",
         tools: ['Google Sheets', 'Switch', 'Slack', 'Webhook', 'Edit Fields'],
-        screenshots: [{ url: '/assets/img/c44d0897ef3a.webp', label: '' }],
+        screenshots: [{ url: '/assets/img/ac232fe20108.webp', label: 'PO Lookup & Switch: Valid, Discrepancy, Missing' }],
         hasCaseStudy: true,
         before: ["Someone compared every invoice to its PO by hand", "Mismatches were only caught if someone happened to notice", "There was no record of what got approved or when"],
         after: ["Every invoice is checked against the sheet as soon as it arrives", "Mismatches are flagged in Slack right away", "Invoices with no PO get their own branch instead of disappearing"],
@@ -1687,31 +1766,64 @@ var PLATFORM_DATA = {
         caseStudy: "n8n handles a failed lookup differently from Make and Zapier. When the Google Sheets node finds no match, it returns nothing at all, and the workflow simply stops. No error, no alert. I turned on the node's Always Output Data setting so that an empty result still moves forward and reaches the Missing branch. I only found this by testing an invoice that deliberately had no PO, which is why I now test the failure cases as carefully as the normal ones."
       },
       {
-        title: 'AI Research Agent (RAG-grounded)',
+        title: 'AI Research Agent (RAG‑grounded)',
         desc: "An AI agent that searches a small knowledge base before it answers, says so when the answer isn't there, and remembers earlier questions within the same conversation.",
         tools: ['AI Agent', 'Vector Store', 'Embeddings', 'Groq Chat Model', 'Google Gemini', 'Simple Memory', 'Webhook'],
         screenshots: [
-          { url: '/assets/img/d091a6d47448.webp', label: 'Workflow 3.1: Load Knowledge Base' },
-          { url: '/assets/img/5b0b5121bf34.webp', label: 'Workflow 3.2: Research Agent (Ask a Question)' }
+          { url: '/assets/img/f8971dc5d336.webp', label: 'Load the Knowledge Base' },
+          { url: '/assets/img/7eb71e754eea.webp', label: 'Research Agent' }
         ],
         hasCaseStudy: true,
         before: ["Getting an answer depended on someone who knew the FAQ well", "A general AI chatbot could give a confident answer that was simply wrong", "Each question started from scratch, with no memory of the conversation"],
-        after: ["Answers come from a knowledge base I loaded and control", "When the answer isn't covered, the agent says it doesn't know", "Follow-up questions build on what was asked earlier in the session"],
+        after: ["Answers come from a knowledge base I loaded and control", "When the answer isn't covered, the agent says it doesn't know", "Follow‑up questions build on what was asked earlier in the session"],
         result: "The agent admits when it doesn't know instead of making something up",
-        caseStudy: "This is the most involved build in my portfolio. It uses n8n's AI Agent node with a vector store connected as a search tool, so the agent looks things up before it answers instead of relying on the model's general knowledge. The first thing I tested was a question the FAQ doesn't cover, to make sure it would admit that rather than invent an answer. That's the main reason to ground an agent in real documents. For memory, the webhook payload includes a session ID, since a webhook on its own has no way of knowing which conversation a new message belongs to."
+        caseStudy: "This build uses n8n's AI Agent node with a vector store connected as a search tool, so the agent looks things up before it answers instead of relying on the model's general knowledge. The first thing I tested was a question the FAQ doesn't cover, to make sure it would admit that rather than invent an answer. That's the main reason to ground an agent in real documents. For memory, the webhook payload includes a session ID, since a webhook on its own has no way of knowing which conversation a new message belongs to."
       }
     ]
   },
   zapier: {
     name: 'Zapier',
     logo: '/assets/img/283c01625457.webp',
-    intro: "Three Zaps built with Paths, Filters, and Code by Zapier, solving the same kinds of problems in Zapier's more structured setup.",
+    intro: "Six Zaps, from routing with Paths, Filters, and Code by Zapier to longer builds that use loops, error handling, and Gemini.",
     projects: [
+      {
+        title: "Creative Studio",
+        desc: "Creative Studio rebuilt as a single Zap, using Zapier's loops and error handling to turn a Tally brief into AI images and videos.",
+        tools: ["Tally", "Paths", "Looping", "Error Handling", "API by Zapier", "Delay", "Google Gemini", "Google Drive", "Google Sheets", "Slack", "Gmail"],
+        screenshots: [{"url": "/assets/img/d1e9693ff0a6.webp", "label": "Intake Checks & Shared Folder"}, {"url": "/assets/img/c1f0d7561c66.webp", "label": "Reference Photo & Background Cutout"}, {"url": "/assets/img/0c3ea502b419.webp", "label": "Prompt Writing with a Gemini Fallback"}, {"url": "/assets/img/545008b25d97.webp", "label": "Image Jobs: Start, Check & Save"}, {"url": "/assets/img/f3e061c0fb94.webp", "label": "Video Jobs After the Images"}, {"url": "/assets/img/cd46809f957d.webp", "label": "Save, Log & Deliver"}, {"url": "/assets/img/f05f75188c14.webp", "label": "Tally Request Form"}],
+        hasCaseStudy: true,
+        before: ["Every request meant back‑and‑forth to collect the brief and the photo", "A wrong upload was only noticed after time had been spent on it", "Choosing which images to turn into videos happened in scattered messages"],
+        after: ["A wrong photo or an empty request gets an email and ends the Zap cleanly", "Each image and video job is started, checked on a delay loop, then saved or flagged", "The team is told in Slack, and the customer gets a files‑ready email"],
+        result: "The same multi‑step AI pipeline, running end to end inside one Zap",
+        caseStudy: "Zapier has no separate events scenario like my Make version, so the waiting happens inside the Zap. Each job is started through API by Zapier, then a loop waits, checks the job, and stops once it has completed or failed. A filter marks a job as failed straight away if it never got a task ID, so the loop doesn't wait on something that will never finish. The Gemini prompt step sits inside an error handler that sets fallback prompts if it fails. Splitting the Zap into clear branches and loops is what keeps a build this long readable."
+      },
+      {
+        title: "Client Onboarding",
+        desc: "A Tally onboarding form that creates a shared client folder, writes a kickoff summary with Gemini, logs the client, alerts the team, and sends a welcome email.",
+        tools: ["Tally", "Google Drive", "Google Gemini", "Error Handling", "Paths", "Google Sheets", "Slack", "Gmail"],
+        screenshots: [{"url": "/assets/img/7386a8c5ccb5.webp", "label": "Client Folder Setup & Sharing"}, {"url": "/assets/img/164c3fcc9152.webp", "label": "Kickoff Summary & Welcome Email"}, {"url": "/assets/img/459bcec31950.webp", "label": "Tally Onboarding Form"}],
+        hasCaseStudy: true,
+        before: ["New client details arrived by email and were copied around by hand", "Every client needed a folder created and shared as a separate task", "The team heard about new clients whenever someone happened to mention it"],
+        after: ["Each submission creates a client folder and shares it with the client's email", "Gemini turns the project brief into a kickoff summary for the team", "The client is logged in Sheets, the team is told in Slack, and the client gets a welcome email"],
+        result: "A new client is set up, logged, and welcomed moments after submitting the form",
+        caseStudy: "I designed this one around steps that can fail without breaking the whole onboarding. Sharing the folder can fail if the email address is wrong, so that step sits inside error handling that records the failure and carries on. The Gemini summary is wrapped the same way, so a slow or failed AI call never stops the client from being logged and welcomed. The welcome email only goes out when an email address is available."
+      },
+      {
+        title: "Video Revision & Delivery Tracker",
+        desc: "Clients review a video version on a Tally form and either approve it or request changes. Revision notes become a checklist with Gemini, every decision is logged, and the client gets an email back.",
+        tools: ["Tally", "Paths", "Google Gemini", "Error Handling", "Google Sheets", "Slack", "Gmail"],
+        screenshots: [{"url": "/assets/img/7b4f6bc7a0fc.webp", "label": "Review Decision & Revision Checklist"}, {"url": "/assets/img/6a70979bf9f6.webp", "label": "Tracker Log & Client Email"}, {"url": "/assets/img/6091c17e3a95.webp", "label": "Tally Revision Request Form"}],
+        hasCaseStudy: true,
+        before: ["Revision feedback came in scattered across emails and messages", "Notes had to be turned into a to‑do list by hand before editing", "It was hard to see which version of which video had been approved"],
+        after: ["Every review comes through one form, tied to a project, a video, and a version", "Revision notes are turned into a checklist with Gemini", "Each decision is logged in a tracker sheet, posted in Slack, and confirmed to the client by email"],
+        result: "Every video's review history lives in one sheet, version by version",
+        caseStudy: "I built this for the kind of feedback video editors deal with every day, often one long message. The form asks for timestamps, such as 0:12 swap the music, and Gemini turns the notes into a checklist for the edit. The checklist only runs when the video isn't approved and notes were actually given, so approvals skip the AI step entirely. Like the onboarding Zap, the Gemini step is wrapped in error handling, so the decision is still logged and the client still hears back if the AI call fails."
+      },
       {
         title: 'AI Inbox Triage & Routing',
         desc: "Labels each incoming message as Sales, Support, or Spam, then uses Paths to draft a reply and alert the right Slack channel. Spam skips the reply step entirely.",
         tools: ['Webhooks by Zapier', 'Paths', 'Slack', 'Custom Request', 'Groq API'],
-        screenshots: [{ url: '/assets/img/7983443566f3.webp', label: '' }],
+        screenshots: [{ url: '/assets/img/7983443566f3.webp', label: 'AI Classifier & Paths: Sales, Support, Spam' }],
         hasCaseStudy: true,
         before: ["Every message had to be opened before anyone knew if it mattered", "Sales inquiries sat in the same pile as promotional spam", "There was no way to see how much of the AI budget went to messages that didn't need a reply"],
         after: ["Paths send each message down the right branch based on its label", "Only Sales and Support messages get a drafted reply", "Spam is logged without any AI cost"],
@@ -1722,7 +1834,7 @@ var PLATFORM_DATA = {
         title: 'Invoice/Document Processing & Validation',
         desc: "Checks each invoice against a Google Sheets record and routes it as approved, mismatched, or missing, using simple logic with no AI involved.",
         tools: ['Google Sheets', 'Code by Zapier', 'Paths', 'Webhooks by Zapier'],
-        screenshots: [{ url: '/assets/img/020a6c6962f5.webp', label: '' }],
+        screenshots: [{ url: '/assets/img/020a6c6962f5.webp', label: 'PO Lookup, Code Check & Paths' }],
         hasCaseStudy: true,
         before: ["Someone compared every invoice to its PO by hand", "Mismatches were only caught if someone happened to notice", "There was no record of what got approved or when"],
         after: ["Every invoice is checked against the sheet as soon as it arrives", "Mismatches are flagged in Slack right away", "Approved invoices are logged automatically"],
@@ -1730,22 +1842,22 @@ var PLATFORM_DATA = {
         caseStudy: "This one runs on a Google Sheets lookup and Paths, with no code step needed for the comparison. The thing I paid attention to was the order of the Paths. The Missing path is checked first, because once you know the record exists, every later path can compare amounts without checking again. Putting it anywhere else would have meant repeating the same check in every branch."
       },
       {
-        title: 'Multi-Path Support Ticket Router',
+        title: 'Multi‑Path Support Ticket Router',
         desc: "Filters out obvious noise, scores each remaining ticket for urgency and topic, and sends urgent issues to a different Slack channel than routine ones.",
         tools: ['Filter', 'Code by Zapier', 'Paths', 'Webhooks by Zapier', 'Slack', 'Google Sheets'],
-        screenshots: [{ url: '/assets/img/e0e9d4930d66.webp', label: '' }],
+        screenshots: [{ url: '/assets/img/e0e9d4930d66.webp', label: 'Filter, Priority Score & Paths: High, Medium, Low' }],
         hasCaseStudy: true,
         before: ["Every ticket was treated the same, urgent or not", "Unsubscribe requests and other noise still took up space in the queue", "Sorting by topic meant reading every ticket first"],
         after: ["A Filter step removes obvious noise before anything else runs", "A short JavaScript step scores each ticket for priority and category", "Urgent tickets go to one Slack channel and routine ones go to another"],
         result: "Keyword rules handle all the sorting, with no AI model involved",
-        caseStudy: "I built this one to show that good routing doesn't always need AI. A Code by Zapier step checks each ticket against two keyword lists, one for urgency and one for topic, and uses the matches to set a priority and a category. Before that, a Filter step drops unsubscribe requests and similar noise. It's the least AI-heavy project here, and I included it on purpose, because knowing when plain logic is enough is part of the job. It's faster, it costs nothing to run, and it's easy to explain."
+        caseStudy: "I built this one to show that good routing doesn't always need AI. A Code by Zapier step checks each ticket against two keyword lists, one for urgency and one for topic, and uses the matches to set a priority and a category. Before that, a Filter step drops unsubscribe requests and similar noise. It's the least AI‑heavy project here, and I included it on purpose, because knowing when plain logic is enough is part of the job. It's faster, it costs nothing to run, and it's easy to explain."
       }
     ]
   },
   ghl: {
     name: 'GoHighLevel',
     logo: '/assets/img/19b7e27fc3d0.webp',
-    intro: "Three GoHighLevel builds: lead follow-up driven by tags, a missed-call reply that changes with the time of day, and a Zapier connection that copies pipeline updates into a spreadsheet.",
+    intro: "Three GoHighLevel builds: lead follow‑up driven by tags, a missed‑call reply that changes with the time of day, and a Zapier connection that copies pipeline updates into a spreadsheet.",
     projects: [
       {
         title: 'Automated Lead Response',
@@ -1758,15 +1870,15 @@ var PLATFORM_DATA = {
         ],
         hasCaseStudy: true,
         before: ["A lead's first reply depended on someone being free to answer", "Leads who went quiet were easy to forget", "Booked appointments had to be moved on the pipeline by hand"],
-        after: ["Every form submission gets an instant text and email", "Quiet leads trigger a team alert, then a follow-up text if they stay quiet", "Booking an appointment updates the opportunity and the pipeline automatically"],
+        after: ["Every form submission gets an instant text and email", "Quiet leads trigger a team alert, then a follow‑up text if they stay quiet", "Booking an appointment updates the opportunity and the pipeline automatically"],
         result: "No new lead waits on a person for their first reply",
         caseStudy: "When someone fills out the form, they get a text and an email right away. The workflow then waits and checks for a Contacted tag. If the tag still isn't there, it alerts the team so someone can reach out personally. If the lead still hasn't booked after another wait, it sends one more text before letting them go. A separate trigger watches for booked appointments and creates or updates the opportunity, which moves the lead to Estimate Scheduled on the pipeline board. No AI here, just tags and wait steps."
       },
       {
-        title: 'Missed Call Text-Back',
+        title: 'Missed Call Text‑Back',
         desc: "Texts back every missed call within moments, with different wording during and after business hours, and adds the caller to the pipeline as a new opportunity.",
         tools: ['GoHighLevel Workflows', 'SMS', 'Pipelines', 'Internal Notification', 'Conditions', 'Call Details'],
-        screenshots: [{ url: '/assets/img/72e75437cbc5.webp', label: '' }],
+        screenshots: [{ url: '/assets/img/72e75437cbc5.webp', label: 'Call Check & Text‑Back: During Hours, After Hours, Fallback' }],
         hasCaseStudy: true,
         before: ["A missed call got no response at all", "People who called after hours heard nothing until the next day", "There was no record of the call until someone followed up"],
         after: ["Every missed call gets a text back within moments", "The message changes depending on whether the office is open", "The caller is added as an opportunity automatically"],
@@ -1774,8 +1886,8 @@ var PLATFORM_DATA = {
         caseStudy: "Unlike my other two GHL builds, this one branches on the time of day instead of tags. After a missed call, the workflow waits briefly, then a Condition step checks whether the call came in during business hours. Each branch sends its own text, creates the opportunity, and notifies the team. I also added a third branch for calls that don't match either condition, such as one that lands exactly on the cutoff time, so nothing falls through the gap."
       },
       {
-        title: 'Pipeline-to-Sheet Lead Sync',
-        desc: "Watches for pipeline stage changes in GoHighLevel and writes the lead's details into a Google Sheet, so there's always an up-to-date copy outside the CRM.",
+        title: 'Pipeline‑to‑Sheet Lead Sync',
+        desc: "Watches for pipeline stage changes in GoHighLevel and writes the lead's details into a Google Sheet, so there's always an up‑to‑date copy outside the CRM.",
         tools: ['Zapier', 'LeadConnector', 'Google Sheets', 'Pipeline Triggers'],
         screenshots: [
           { url: '/assets/img/e5ea4d87a7d3.webp', label: 'Lead Automation Workflow' },
@@ -1899,6 +2011,65 @@ function scrollToId(id) {
   }, 50);
 }
 
+// ===== Screenshot viewer: one image at a time, with its name above and arrows to switch =====
+function buildShotViewer(wrap, shots, title) {
+  var n = shots.length, i = 0;
+  var box = document.createElement('div'); box.className = 'shot-viewer';
+  var cap = document.createElement('div'); cap.className = 'shot-cap';
+  var capText = document.createElement('span'); capText.className = 'shot-cap-text'; cap.appendChild(capText);
+  var count = document.createElement('span'); count.className = 'shot-count';
+  if (n > 1) cap.appendChild(count);
+  var stage = document.createElement('div'); stage.className = 'shot-stage';
+  var img = document.createElement('img'); stage.appendChild(img);
+  var dots = [];
+  function arrow(dir) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.className = 'shot-arrow ' + (dir < 0 ? 'shot-prev' : 'shot-next');
+    b.setAttribute('aria-label', dir < 0 ? 'Previous screenshot' : 'Next screenshot');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+    b.addEventListener('click', function () { show(i + dir); });
+    return b;
+  }
+  function show(k) {
+    i = (k + n) % n;
+    var s = shots[i];
+    var name = s.label || (n > 1 ? 'Screenshot ' + (i + 1) : '');
+    capText.textContent = name; cap.style.display = name ? '' : 'none';
+    count.textContent = (i + 1) + ' / ' + n;
+    img.src = s.url; img.alt = (s.label || title || 'Project') + ' screenshot';
+    dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+  }
+  box.appendChild(cap); box.appendChild(stage);
+  if (n > 1) {
+    stage.appendChild(arrow(-1)); stage.appendChild(arrow(1));
+    var dotRow = document.createElement('div'); dotRow.className = 'shot-dots';
+    shots.forEach(function (s, j) {
+      var d = document.createElement('button'); d.type = 'button'; d.className = 'shot-dot';
+      d.setAttribute('aria-label', 'Show ' + (s.label || 'screenshot ' + (j + 1)));
+      d.addEventListener('click', function () { show(j); });
+      dots.push(d); dotRow.appendChild(d);
+    });
+    box.appendChild(dotRow);
+    var x0 = null;   /* swipe on touch screens */
+    stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    shots.forEach(function (s) { var p = new Image(); p.src = s.url; });
+    box._nav = function (d) { show(i + d); };
+  }
+  show(0);
+  wrap.appendChild(box);
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && document.querySelector('#project-modal.open')) { window.closeProjectModal(); return; }
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  var v = document.querySelector('#project-modal.open .shot-viewer');
+  if (v && v._nav) { e.preventDefault(); v._nav(e.key === 'ArrowLeft' ? -1 : 1); }
+});
+
 // ===== Project modal =====
 function openProjectModal(proj) {
   var sbw = window.innerWidth - document.documentElement.clientWidth;
@@ -1910,26 +2081,7 @@ function openProjectModal(proj) {
   var shotsWrap = document.getElementById('modal-shots');
   shotsWrap.innerHTML = '';
   if (proj.screenshots && proj.screenshots.length) {
-    proj.screenshots.forEach(function (shot) {
-      var wrap = document.createElement('div');
-      wrap.style.display = 'flex';
-      wrap.style.flexDirection = 'column';
-      wrap.style.gap = '8px';
-      if (shot.label) {
-        var label = document.createElement('div');
-        label.style.fontSize = '13px';
-        label.style.color = 'var(--text-secondary)';
-        label.style.fontWeight = '600';
-        label.textContent = shot.label;
-        wrap.appendChild(label);
-      }
-      var img = document.createElement('img');
-      img.src = shot.url;
-      img.style.maxWidth = '100%';
-      img.style.borderRadius = '8px';
-      wrap.appendChild(img);
-      shotsWrap.appendChild(wrap);
-    });
+    buildShotViewer(shotsWrap, proj.screenshots, proj.title);
   } else {
     var empty = document.createElement('div');
     empty.style.color = 'var(--text-faint)';
@@ -2497,15 +2649,15 @@ routeFromHash();
     { t: 'Business Loan Explainer', c: 'ai', r: '9:16', vimeo: '1249922629', thumb: 'https://i.vimeocdn.com/video/2230424978-73857ccac5bfc6eab526d6517dab3e82d46fe7b3ffbbbb09a4898ad5288c215b-d_640', d: 'An AI presenter ad for an Australian business lender, helping business owners decide whether a business loan is the right move.', tools: ['CapCut', 'ElevenLabs', 'HeyGen', 'Nano Banana'] },
     { t: 'Holiday Home Investment Ad', c: 'ai', r: '9:16', vimeo: '1249924400', thumb: 'https://i.vimeocdn.com/video/2230427272-21fa6e98bbcb7a07e9936a12071c5dc0a9ec5b1bc649625def4a89d4fd3af8ea-d_640', d: 'An AI presenter ad for a Queensland holiday rental company, made for Australians thinking about buying an investment property.', tools: ['CapCut', 'ElevenLabs', 'HeyGen', 'Nano Banana'] },
     { t: 'Car Loan Ad', c: 'ai', r: '9:16', vimeo: '1249923008', thumb: 'https://i.vimeocdn.com/video/2230425412-c6c0aba40d9527fb614cc0cfe32645e6196658cf7982fea22322cfb7821f4dd3-d_640', d: 'An AI presenter ad for a New Zealand car loan broker, explaining how comparing lenders helps buyers find a loan that fits.', tools: ['CapCut', 'ElevenLabs', 'HeyGen', 'Nano Banana'] },
-    { t: 'Liver Detox Interview', c: 'ai', r: '9:16', vimeo: '1249923561', thumb: 'https://i.vimeocdn.com/video/2230426169-6668bb0e51f2aaa2d81d61b07760c0aa6e286c3b1f575261cdac02ecc3331c68-d_640', d: 'An interview-style video where an AI guest explains how to support your liver after years of wine nights, built around a liver supplement.', tools: ['CapCut', 'ElevenLabs', 'HeyGen', 'Nano Banana'] },
-    { t: 'Car Loan UGC Ad', c: 'ugc', r: '9:16', vimeo: '1249925031', thumb: 'https://i.vimeocdn.com/video/2230427963-8963b37782657ee0e2e87647c50ea97686a4f09fc0b6b41d9f8472bf03381245-d_640', d: 'Recorded creator footage for a New Zealand car loan broker, cut into a straight-to-the-point ad.', tools: ['CapCut'] },
+    { t: 'Liver Detox Interview', c: 'ai', r: '9:16', vimeo: '1249923561', thumb: 'https://i.vimeocdn.com/video/2230426169-6668bb0e51f2aaa2d81d61b07760c0aa6e286c3b1f575261cdac02ecc3331c68-d_640', d: 'An interview‑style video where an AI guest explains how to support your liver after years of wine nights, built around a liver supplement.', tools: ['CapCut', 'ElevenLabs', 'HeyGen', 'Nano Banana'] },
+    { t: 'Car Loan UGC Ad', c: 'ugc', r: '9:16', vimeo: '1249925031', thumb: 'https://i.vimeocdn.com/video/2230427963-8963b37782657ee0e2e87647c50ea97686a4f09fc0b6b41d9f8472bf03381245-d_640', d: 'Recorded creator footage for a New Zealand car loan broker, cut into a straight‑to‑the‑point ad.', tools: ['CapCut'] },
     { t: 'Grounding Mat Ad', c: 'ugc', r: '9:16', vimeo: '1249948605', thumb: 'https://i.vimeocdn.com/video/2230456634-e742dc3d261e1d10c72c61b394438bd46baf4a7c0b4dc576a94945bc74682a15-d_640', d: 'Recorded creator footage for a grounding floor mat, cut into a product ad that shows it in everyday use.', tools: ['CapCut'] },
     { t: 'Quiet Air Conditioning Ad', c: 'ugc', r: '9:16', vimeo: '1249925852', thumb: 'https://i.vimeocdn.com/video/2230429015-058f491f17c0d5742787132933727e7403e42c9a559a3865a2bf75df5dd12669-d_640', d: 'Recorded creator footage for a California heating and air company, promoting a quieter air conditioning system.', tools: ['CapCut'] },
-    { t: 'Micro Infusion Skincare Ad', c: 'ugc', r: '9:16', vimeo: '1068864384', thumb: 'https://i.vimeocdn.com/video/1997070256-18751ad4c2f78a0b7e7937f4e7d19b996db892f6f5310378662ac1ee862e2d21-d_640', d: 'Recorded creator footage for an at-home micro infusion skincare kit, with animated stock footage added.', tools: ['Premiere Pro', 'After Effects'] },
-    { t: 'Soil Microbe Ad', c: 'ads', r: '4:5', vimeo: '1249926919', thumb: 'https://i.vimeocdn.com/video/2230430222-b140c43f8f0b91946b33d3e6dd5ad03c65b92e32514488158bb31e3c8151dffd-d_640', ai: 'AI-generated clip', d: 'Recorded creator footage for an Australian live soil microbe brand, made for farmers and home gardeners, with one AI-generated clip.', tools: ['CapCut', 'Google Flow'] },
+    { t: 'Micro Infusion Skincare Ad', c: 'ugc', r: '9:16', vimeo: '1068864384', thumb: 'https://i.vimeocdn.com/video/1997070256-18751ad4c2f78a0b7e7937f4e7d19b996db892f6f5310378662ac1ee862e2d21-d_640', d: 'Recorded creator footage for an at‑home micro infusion skincare kit, with animated stock footage added.', tools: ['Premiere Pro', 'After Effects'] },
+    { t: 'Soil Microbe Ad', c: 'ads', r: '4:5', vimeo: '1249926919', thumb: 'https://i.vimeocdn.com/video/2230430222-b140c43f8f0b91946b33d3e6dd5ad03c65b92e32514488158bb31e3c8151dffd-d_640', ai: 'AI‑generated clip', d: 'Recorded creator footage for an Australian live soil microbe brand, made for farmers and home gardeners, with one AI‑generated clip.', tools: ['CapCut', 'Google Flow'] },
     { t: 'Car Loan Feed Ad', c: 'ads', r: '4:5', vimeo: '1249926743', thumb: 'https://i.vimeocdn.com/video/2230430013-7e7fd3e222deac43d632528616ef83a901f652c21a347667aefd91d4bddd43e6-d_640', d: 'Recorded creator footage for a New Zealand car loan broker, cut for the Facebook and Instagram feed.', tools: ['CapCut'] },
     { t: 'Everyday Bra Ad', c: 'ads', r: '4:5', vimeo: '1249926163', thumb: 'https://i.vimeocdn.com/video/2230429268-87e187102c058a6e611d281d2dc4c8a4b58f4f8faae84d8753508d5ebf2da771-d_640', d: 'Recorded creator footage for a European everyday bra brand, with a motion graphic added to highlight the product.', tools: ['Premiere Pro'] },
-    { t: 'NDIS Support Ad', c: 'ads', r: '4:5', vimeo: '1249927938', thumb: 'https://i.vimeocdn.com/video/2230431404-88583c2660e6768b51e95151de006433012661543562f74e98999d739cb151d1-d_640', ai: 'AI presenter and voice', d: 'An AI presenter ad for a Queensland NDIS-registered disability support provider, paired with real photos of the people they support.', tools: ['CapCut', 'Nano Banana', 'ElevenLabs', 'HeyGen'] },
+    { t: 'NDIS Support Ad', c: 'ads', r: '4:5', vimeo: '1249927938', thumb: 'https://i.vimeocdn.com/video/2230431404-88583c2660e6768b51e95151de006433012661543562f74e98999d739cb151d1-d_640', ai: 'AI presenter and voice', d: 'An AI presenter ad for a Queensland NDIS‑registered disability support provider, paired with real photos of the people they support.', tools: ['CapCut', 'Nano Banana', 'ElevenLabs', 'HeyGen'] },
   ];
   var PODS = [
     { t: 'Sin City Sports Talk', sub: 'One recording, edited into a full episode and clips for social',
@@ -2832,6 +2984,20 @@ routeFromHash();
 })();
 </script>
 <script>
+(function () {   /* browsers only balance up to 6 lines; longer text switches to 'pretty' so no word is left alone on its last line */
+  if (!window.ResizeObserver || !(window.CSS && CSS.supports('text-wrap', 'pretty'))) return;
+  var ro = new ResizeObserver(function (entries) {
+    entries.forEach(function (en) {
+      var el = en.target, lh = parseFloat(getComputedStyle(el).lineHeight);
+      if (!lh || !el.offsetHeight) return;
+      el.style.textWrap = Math.round(el.offsetHeight / lh) > 6 ? 'pretty' : '';
+    });
+  });
+  function watch() { document.querySelectorAll('.card-desc, .section-sub, .page-title-hero p, .hero-tagline').forEach(function (el) { if (!el._wrapWatched) { el._wrapWatched = true; ro.observe(el); } }); }
+  watch(); document.addEventListener('DOMContentLoaded', watch);
+})();
+</script>
+<script>
 (function () {
   var MQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   function isDark() { return document.body.classList.contains('theme-dark'); }
@@ -2878,7 +3044,7 @@ routeFromHash();
 <script>
 /* once the page has loaded, quietly download the remaining images so other pages and pop-ups open with them ready */
 (function () {
-  var list = ["/assets/img/020a6c6962f5.webp", "/assets/img/0b86f825f624.webp", "/assets/img/1989e5274ae4.webp", "/assets/img/19b7e27fc3d0.webp", "/assets/img/1c02334d5854.webp", "/assets/img/21ff1e5fea9f.webp", "/assets/img/26bc04e5e92e.webp", "/assets/img/283c01625457.webp", "/assets/img/32fe59ba14ce.webp", "/assets/img/33b85d0f3ef6.webp", "/assets/img/37c6d93d64cc.webp", "/assets/img/3e6acf7104ec.webp", "/assets/img/3f8568b359af.webp", "/assets/img/452805b2c88c.webp", "/assets/img/53018d6cebad.webp", "/assets/img/578a1074b80b.webp", "/assets/img/5b0b5121bf34.webp", "/assets/img/6066b739aab1.webp", "/assets/img/6500114e040c.webp", "/assets/img/6e55f8e65fe0.webp", "/assets/img/6ed18230edef.webp", "/assets/img/6f36b10708e7.webp", "/assets/img/72e75437cbc5.webp", "/assets/img/767f383e549c.webp", "/assets/img/7983443566f3.webp", "/assets/img/87f16f77065f.webp", "/assets/img/8e7eb178b159.png", "/assets/img/9cf185161b1c.webp", "/assets/img/a797a1e7aa18.webp", "/assets/img/a7b9c14e1e54.webp", "/assets/img/aa355a924ca9.webp", "/assets/img/ac6274f3652c.webp", "/assets/img/ad6590ab3ced.webp", "/assets/img/aeac9ffdc445.webp", "/assets/img/b849f29c2c8a.webp", "/assets/img/b8917ad388fe.webp", "/assets/img/b91033b2d768.webp", "/assets/img/bf47b465182e.webp", "/assets/img/c1f462d93fe3.webp", "/assets/img/c44d0897ef3a.webp", "/assets/img/c72e8ef0b4dd.webp", "/assets/img/c9505cacc286.webp", "/assets/img/d091a6d47448.webp", "/assets/img/d34befe400e3.webp", "/assets/img/d424a63e2d19.webp", "/assets/img/e0d91d32657e.webp", "/assets/img/e0e9d4930d66.webp", "/assets/img/e433a447e090.webp", "/assets/img/e5ea4d87a7d3.webp", "/assets/img/e62ff1452afc.webp", "/assets/img/e740f0daa6cd.webp", "/assets/img/e75f95658359.webp", "/assets/img/ef735f4e1175.webp", "/assets/img/f384a1cc1071.webp", "/assets/img/f397f046d081.webp", "/assets/img/f3f9a931cd91.webp", "/assets/img/fcd89cebd9fd.webp"];
+  var list = ["/assets/img/020a6c6962f5.webp", "/assets/img/0b86f825f624.webp", "/assets/img/1989e5274ae4.webp", "/assets/img/19b7e27fc3d0.webp", "/assets/img/1c02334d5854.webp", "/assets/img/21ff1e5fea9f.webp", "/assets/img/b6a5c4a33bd7.webp", "/assets/img/283c01625457.webp", "/assets/img/32fe59ba14ce.webp", "/assets/img/33b85d0f3ef6.webp", "/assets/img/37c6d93d64cc.webp", "/assets/img/2e64950267bc.webp", "/assets/img/3f8568b359af.webp", "/assets/img/452805b2c88c.webp", "/assets/img/53018d6cebad.webp", "/assets/img/578a1074b80b.webp", "/assets/img/7eb71e754eea.webp", "/assets/img/6066b739aab1.webp", "/assets/img/6500114e040c.webp", "/assets/img/6e55f8e65fe0.webp", "/assets/img/6ed18230edef.webp", "/assets/img/6f36b10708e7.webp", "/assets/img/72e75437cbc5.webp", "/assets/img/767f383e549c.webp", "/assets/img/7983443566f3.webp", "/assets/img/87f16f77065f.webp", "/assets/img/8e7eb178b159.png", "/assets/img/9cf185161b1c.webp", "/assets/img/a797a1e7aa18.webp", "/assets/img/a7b9c14e1e54.webp", "/assets/img/aa355a924ca9.webp", "/assets/img/ac6274f3652c.webp", "/assets/img/ad6590ab3ced.webp", "/assets/img/aeac9ffdc445.webp", "/assets/img/b849f29c2c8a.webp", "/assets/img/b8917ad388fe.webp", "/assets/img/b91033b2d768.webp", "/assets/img/bf47b465182e.webp", "/assets/img/c1f462d93fe3.webp", "/assets/img/ac232fe20108.webp", "/assets/img/c72e8ef0b4dd.webp", "/assets/img/c9505cacc286.webp", "/assets/img/f8971dc5d336.webp", "/assets/img/d34befe400e3.webp", "/assets/img/d424a63e2d19.webp", "/assets/img/e0d91d32657e.webp", "/assets/img/e0e9d4930d66.webp", "/assets/img/4b3e5354e3d0.webp", "/assets/img/e5ea4d87a7d3.webp", "/assets/img/e62ff1452afc.webp", "/assets/img/d2d62b0ae8f5.webp", "/assets/img/e75f95658359.webp", "/assets/img/ef735f4e1175.webp", "/assets/img/f384a1cc1071.webp", "/assets/img/f397f046d081.webp", "/assets/img/f3f9a931cd91.webp", "/assets/img/fcd89cebd9fd.webp"];
   function warm() { var i = 0; (function next() { if (i >= list.length) return; var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = next; im.src = list[i++]; })(); }
   if (document.readyState === 'complete') setTimeout(warm, 300); else window.addEventListener('load', function () { setTimeout(warm, 300); });
 })();
@@ -2903,7 +3069,7 @@ routeFromHash();
 </script>
 <script>
 (function () {   /* keep the tab title and Google details in step as visitors move between pages */
-  var M = {"/": ["Ian Kennedy Gabriel \u00b7 Video Editor & AI Automation Specialist", "Video editor and AI automation specialist. AI videos, UGC ads, and podcasts, plus workflows in Make, n8n, Zapier, and GoHighLevel with before-and-after results."], "/video": ["Video Editing \u00b7 Ian Kennedy Gabriel", "Video editor for AI videos, UGC ads, feed ads, and podcasts, with eight years of editing in Premiere Pro, After Effects, and CapCut."], "/video/projects": ["Video Projects \u00b7 Ian Kennedy Gabriel", "AI videos, UGC ads, feed ads, and podcast episodes with clips for social, edited by Ian Kennedy Gabriel."], "/video/projects/ai-videos": ["AI Videos \u00b7 Ian Kennedy Gabriel", "AI avatar and cloned-voice videos edited for paid ads, made with HeyGen, ElevenLabs, and CapCut."], "/video/projects/ugc": ["UGC Ads \u00b7 Ian Kennedy Gabriel", "Creator footage edited into ads that hold attention, with AI B-roll or product shots where they help."], "/video/projects/feed-ads": ["Feed Ads \u00b7 Ian Kennedy Gabriel", "4:5 video ads edited for Facebook and Instagram feeds."], "/video/projects/podcasts": ["Podcast Editing \u00b7 Ian Kennedy Gabriel", "Full podcast episodes edited for YouTube, plus vertical clips cut for Reels, TikTok, and Shorts."], "/video/about": ["About \u00b7 Video Editor Ian Kennedy Gabriel", "Eight years of editing videos for agencies and brands, from AI avatar videos to podcasts. Skills, tools, and background."], "/automation": ["AI Automation \u00b7 Ian Kennedy Gabriel", "AI automation specialist building systems in Make, n8n, Zapier, and GoHighLevel that take repetitive work off your hands."], "/automation/projects": ["Automation Projects \u00b7 Ian Kennedy Gabriel", "Automation projects in Make, n8n, Zapier, and GoHighLevel, each with before-and-after results and a short case study."], "/automation/projects/make": ["Make Automations \u00b7 Ian Kennedy Gabriel", "Automations built in Make, each with before-and-after results and a short case study."], "/automation/projects/n8n": ["n8n Automations \u00b7 Ian Kennedy Gabriel", "Automations built in n8n, including an AI agent grounded in a knowledge base, with before-and-after results."], "/automation/projects/zapier": ["Zapier Automations \u00b7 Ian Kennedy Gabriel", "Zaps built with Paths, Filters, and Code by Zapier, each with before-and-after results."], "/automation/projects/gohighlevel": ["GoHighLevel Automations \u00b7 Ian Kennedy Gabriel", "GoHighLevel workflows for lead follow-up, missed calls, and pipeline syncing, with before-and-after results."], "/automation/about": ["About \u00b7 AI Automation Specialist Ian Kennedy Gabriel", "How eight years of video editing shaped the way I build automations, plus the platforms and tools I work with."], "/contact": ["Contact \u00b7 Ian Kennedy Gabriel", "Have a video to edit or a process to automate? Send a message or book a call."]}, SITE = 'https://www.ikgdigital.com';
+  var M = {"/": ["Ian Kennedy Gabriel \u00b7 Video Editor & AI Automation Specialist", "Video editor and AI automation specialist. AI videos, UGC ads, and podcasts, plus workflows in Make, n8n, Zapier, and GoHighLevel with before-and-after results."], "/video": ["Video Editing \u00b7 Ian Kennedy Gabriel", "Video editor for AI videos, UGC ads, feed ads, and podcasts, with eight years of editing in Premiere Pro, After Effects, and CapCut."], "/video/projects": ["Video Projects \u00b7 Ian Kennedy Gabriel", "AI videos, UGC ads, feed ads, and podcast episodes with clips for social, edited by Ian Kennedy Gabriel."], "/video/projects/ai-videos": ["AI Videos \u00b7 Ian Kennedy Gabriel", "AI avatar and cloned-voice videos edited for paid ads, made with HeyGen, ElevenLabs, and CapCut."], "/video/projects/ugc": ["UGC Ads \u00b7 Ian Kennedy Gabriel", "Creator footage edited into ads that hold attention, with AI B-roll or product shots where they help."], "/video/projects/feed-ads": ["Feed Ads \u00b7 Ian Kennedy Gabriel", "4:5 video ads edited for Facebook and Instagram feeds."], "/video/projects/podcasts": ["Podcast Editing \u00b7 Ian Kennedy Gabriel", "Full podcast episodes edited for YouTube, plus vertical clips cut for Reels, TikTok, and Shorts."], "/video/about": ["About \u00b7 Video Editor Ian Kennedy Gabriel", "Eight years of editing videos for agencies and brands, from AI avatar videos to podcasts. Skills, tools, and background."], "/automation": ["AI Automation \u00b7 Ian Kennedy Gabriel", "AI automation specialist building systems in Make, n8n, Zapier, and GoHighLevel that take repetitive work off your hands."], "/automation/projects": ["Automation Projects \u00b7 Ian Kennedy Gabriel", "Automation projects in Make, n8n, Zapier, and GoHighLevel, from AI inbox triage to a voice AI receptionist and image pipelines, each with a case study."], "/automation/projects/make": ["Make Automations \u00b7 Ian Kennedy Gabriel", "Make scenarios from Router branching to multi-scenario AI pipelines for images, video, and content repurposing, each with before-and-after results."], "/automation/projects/n8n": ["n8n Automations \u00b7 Ian Kennedy Gabriel", "n8n workflows including a voice AI receptionist, an AI art director, and an AI agent grounded in a knowledge base, each with before-and-after results."], "/automation/projects/zapier": ["Zapier Automations \u00b7 Ian Kennedy Gabriel", "Zaps for client onboarding, video revision tracking, and AI image and video generation, built with Paths, loops, and error handling."], "/automation/projects/gohighlevel": ["GoHighLevel Automations \u00b7 Ian Kennedy Gabriel", "GoHighLevel workflows for lead follow-up, missed calls, and pipeline syncing, with before-and-after results."], "/automation/about": ["About \u00b7 AI Automation Specialist Ian Kennedy Gabriel", "How eight years of video editing shaped the way I build automations, plus the platforms and tools I work with."], "/contact": ["Contact \u00b7 Ian Kennedy Gabriel", "Have a video to edit or a process to automate? Send a message or book a call."]}, SITE = 'https://www.ikgdigital.com';
   function set(sel, attr, v) { var e = document.querySelector(sel); if (e) e.setAttribute(attr, v); }
   function apply() {
     var p = location.pathname.replace(/\/+$/, '') || '/', m = M[p]; if (!m) return;
