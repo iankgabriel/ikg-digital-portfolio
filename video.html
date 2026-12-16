@@ -1646,7 +1646,7 @@ var PLATFORM_DATA = {
         before: ["Every product photo had to be briefed, styled, and generated one at a time", "Someone had to judge which result was strong enough to turn into a video", "There was no record of what had been generated or what had failed"],
         after: ["A scheduled scenario checks the project folders and starts any that are ready", "Magnific reports to a webhook as each job finishes, so nothing sits waiting", "No more than three jobs run at once, and Gemini picks the best image before the video starts"],
         result: "Long‑running AI jobs are tracked across two scenarios without either one sitting idle",
-        caseStudy: "Make scenarios aren't built to wait for minutes at a time, so I split this one in two. The first runs on a schedule, finds project folders that have gone quiet, plans the styles with Gemini, and saves the plan to a Data Store as the run's state. An Already Started? check stops it from picking up the same folder twice. Magnific then calls the second scenario through a webhook whenever a job changes. That scenario loads the run, saves any new file, and decides the next step: start more jobs (never more than three at once), alert Slack about a failure, ask Gemini to pick the best image, or post the final report and clear the stored run."
+        caseStudy: "Make scenarios aren't built to wait for minutes at a time, so I split this one in two. The first runs every hour and checks each project folder. Once nothing has changed for 5 minutes, or an hour has passed, it plans the styles with Gemini and saves the plan to a Data Store as the run's state. An Already Started? check stops it from picking up the same folder twice. Magnific then calls the second scenario through a webhook whenever a job changes. That scenario loads the run, saves any new file, and decides the next step: start more jobs (never more than three at once), alert Slack about a failure, ask Gemini to pick the best image, or post the final report and clear the stored run."
       },
       {
         title: "Creative Studio",
@@ -1655,25 +1655,25 @@ var PLATFORM_DATA = {
         screenshots: [{"url": "/assets/img/52258919e577.webp", "label": "Tally Intake Scenario"}, {"url": "/assets/img/0f0eeba0657c.webp", "label": "Magnific & Reviewer Event Handler"}, {"url": "/assets/img/b1ba15df0ef0.webp", "label": "Tally Request Form"}],
         hasCaseStudy: true,
         before: ["Every request meant back‑and‑forth to collect the brief and the photo", "A wrong upload was only noticed after time had been spent on it", "Choosing which images to turn into videos happened in scattered messages"],
-        after: ["Intake checks the form and photo, creates a shared folder, and starts the run", "One webhook scenario handles Magnific's updates and the reviewer's video choice", "The customer gets a files‑ready email when the run finishes"],
+        after: ["Intake checks the form and photo, creates a shared folder, and starts the run", "A reviewer picks which images to animate on a page linked from Slack, with a thumbnail of each one", "The customer gets a files‑ready email when the run finishes"],
         result: "Two scenarios share one run record, so the reviewer and the AI jobs stay in step",
-        caseStudy: "The events scenario has two kinds of callers: Magnific reporting on a job, and a reviewer opening or submitting the video choice form. A Router at the start tells them apart. Magnific only waits about 6 seconds for a webhook reply, so the scenario answers it first and does the slower work afterwards. The reviewer's form is served straight from the webhook, built from the run saved in the Data Store. If a job won't start, the scenario alerts Slack and skips it instead of stopping the whole run."
+        caseStudy: "The events scenario has two kinds of callers: Magnific reporting on a job, and a reviewer opening or submitting the video choice form. A Router at the start tells them apart. Magnific only waits about 6 seconds for a webhook reply, so the scenario answers it first and does the slower work afterwards. The reviewer's form is served straight from the webhook, built from the run saved in the Data Store, and a picked image that isn't in the video's shape is reframed before it's animated. If Magnific refuses to start a job, for example when credits run out, Slack is told the run is paused instead of the scenario failing without a word."
       },
       {
         title: "Content Repurposer",
-        desc: "Turns one article or set of notes into drafts for LinkedIn, X, Instagram, and a newsletter, in the tone picked on a Tally form, then emails them back.",
+        desc: "Turns one article or set of notes into drafts for LinkedIn, X, Instagram, and a newsletter, in the tone picked on a Tally form, then emails them for review.",
         tools: ["Tally", "Google Gemini", "Iterator", "Text Aggregator", "Router", "Error Handlers", "Gmail", "Slack", "Google Sheets"],
         screenshots: [{"url": "/assets/img/3574cd281b86.webp", "label": "Repurposing Scenario"}, {"url": "/assets/img/b1b7191142d1.webp", "label": "Tally Submission Form"}],
         hasCaseStudy: true,
         before: ["The same idea was rewritten by hand for every platform", "Posts often ran over a platform's length limit and needed another pass", "There was no record of what had been repurposed"],
         after: ["One form submission produces a draft for each platform chosen", "Every draft is checked against its platform's limit, and long ones are flagged in Slack for trimming", "Each run is logged to a Google Sheet"],
         result: "One piece of content becomes ready‑to‑edit drafts for every platform in one step",
-        caseStudy: "A filter stops submissions without enough text before any AI call runs. The first Gemini call returns structured JSON with one entry per platform, and an Iterator then writes each post with its own Gemini call, so a problem with one platform doesn't spoil the rest. Each Gemini step has its own error handler: the first one alerts Slack and retries, and a failed platform post is reported and skipped. Before anything is sent, a Router checks the drafts against their length limits. Drafts that fit go straight to email, and ones that need trimming also alert the team in Slack."
+        caseStudy: "A filter stops submissions with too little text before any AI call runs. The first Gemini call pulls out a hook, three to five key points, and the audience as JSON. An Iterator then writes one post per chosen platform, each with its own Gemini call and platform rules, so a problem with one platform doesn't spoil the rest. Each Gemini step has its own error handler: if the first one fails, Slack is told and Make retries it up to three times, and a failed platform post is reported and skipped. A Text Aggregator joins the drafts with a character count for each, and a Router checks them against their limits. If everything fits, the drafts are emailed for review. If any post runs over, the email is marked Needs trimming and Slack gets an alert too."
       },
       {
         title: 'AI Inbox Triage & Routing',
-        desc: "Reads every incoming message, labels it as Sales, Support, or Spam, then drafts a reply and posts it to the right Slack channel. Spam is filtered out before the reply step, so it never costs anything to process.",
-        tools: ['Router', 'HTTP', 'Slack', 'Webhooks', 'Groq API', 'JSON'],
+        desc: "Reads every incoming message, labels it as Sales, Support, or Spam, then drafts a reply and posts the label and the draft to Slack. Spam is filtered out before the reply step, so it never costs anything to process.",
+        tools: ['Webhooks', 'Groq', 'Router', 'Filters', 'Slack'],
         screenshots: [{ url: '/assets/img/b6a5c4a33bd7.webp', label: 'AI Classifier & Router: Sales, Support, Spam' }],
         hasCaseStudy: true,
         before: ["Every message had to be opened before anyone knew if it mattered", "Sales inquiries sat in the same pile as promotional spam", "There was no way to see how much of the AI budget went to messages that didn't need a reply"],
@@ -1684,18 +1684,18 @@ var PLATFORM_DATA = {
       {
         title: 'Invoice/Document Processing & Validation',
         desc: "Checks each incoming invoice against a Google Sheet of purchase orders, then marks it as approved, flags a price mismatch, or reports a missing PO.",
-        tools: ['Google Sheets', 'Router', 'Filters', 'Webhooks', 'JSON'],
+        tools: ['Webhooks', 'Google Sheets', 'Router', 'Filters', 'Slack'],
         screenshots: [{ url: '/assets/img/4b3e5354e3d0.webp', label: 'PO Lookup & Router: Valid, Discrepancy, Missing' }],
         hasCaseStudy: true,
         before: ["Someone compared every invoice to its PO by hand", "Mismatches were only caught if someone happened to notice", "There was no record of what got approved or when"],
-        after: ["Every invoice is checked against the sheet as soon as it arrives", "Mismatches are flagged in Slack right away", "Approved invoices are logged automatically"],
+        after: ["Every invoice is checked against the sheet as soon as it arrives", "Mismatches are flagged in Slack right away", "Approved invoices are logged to a sheet and confirmed in Slack"],
         result: "A lookup that used to take a few minutes now happens instantly on every invoice",
         caseStudy: "There's no AI in this one, and that was on purpose. Matching an invoice to a PO is a lookup and a number comparison, and a Google Sheets search with a couple of filters handles that faster and for free. The part that took some testing was the invoice with no matching PO. Make doesn't treat an empty search result as an error, so without a separate check for it, those invoices would have slipped through without anyone being told."
       },
       {
         title: 'Scheduled Multi‑Source Reporting Pipeline',
-        desc: "Runs every morning, pulls data from two public APIs, combines it into one summary, logs it to a Google Sheet, and posts a short digest in Slack.",
-        tools: ['Iterator', 'Aggregator', 'Google Sheets', 'HTTP', 'Scheduling', 'Slack', 'Tools (Set Variable)'],
+        desc: "Runs every morning at 9, pulls the temperature from Open‑Meteo and Bitcoin, Ethereum, and XRP prices from CoinGecko, logs them to a Google Sheet, and posts a short digest in Slack.",
+        tools: ['Iterator', 'Text Aggregator', 'Google Sheets', 'HTTP', 'Scheduling', 'Slack', 'Tools (Set Variable)'],
         screenshots: [{ url: '/assets/img/2e64950267bc.webp', label: 'Scheduled Fetch, Combine, Log & Post' }],
         hasCaseStudy: true,
         before: ["Checking two different websites by hand every morning", "No record of what the numbers looked like yesterday", "On a busy day, the check was easy to forget"],
@@ -1717,9 +1717,9 @@ var PLATFORM_DATA = {
         screenshots: [{"url": "/assets/img/e910d412ea0b.webp", "label": "Voice Tools: Live Call Webhooks"}, {"url": "/assets/img/83cd60f8db19.webp", "label": "Voice Post‑Call: Analysis & Follow‑up"}, {"url": "/assets/img/46ea89fb3bc6.webp", "label": "Helper: Save Lead"}, {"url": "/assets/img/5e2ba2162ebf.webp", "label": "Helper: GHL Sync"}, {"url": "/assets/img/1dd3c8dd8aa1.webp", "label": "Helper: Free Slots"}, {"url": "/assets/img/2b0f02a0f17b.webp", "label": "ElevenLabs: Agent"}, {"url": "/assets/img/7e31035b27e7.webp", "label": "ElevenLabs: Tools"}, {"url": "/assets/img/24fa10f3976f.webp", "label": "ElevenLabs: Analysis"}],
         hasCaseStudy: true,
         before: ["Calls that came in while the team was busy went unanswered", "Booking an estimate meant checking the calendar while the caller waited", "Call details were typed into the CRM by hand after hanging up"],
-        after: ["The voice agent reads out real open times and books the visit during the call", "Callers who don't want to book can leave their details as a lead", "After each call, an AI analyst sums it up, updates Airtable and GoHighLevel, and drafts a follow‑up email for approval in Slack"],
+        after: ["The voice agent reads out real open times and books the visit during the call", "Callers who don't want to book can leave their details as a lead", "After each call, an AI analyst scores the lead as Hot, Warm, or Cold, updates Airtable and GoHighLevel, and drafts a follow‑up email for approval in Slack"],
         result: "Callers can book a visit or leave their details without waiting for a person, and the CRM updates itself after the call",
-        caseStudy: "The ElevenLabs agent has three tools, check_availability, book_appointment, and create_lead, and each one calls an n8n webhook. I kept the agent's rules strict: it says it's an AI, reads out at most three open times, never invents one, and only quotes price ranges from its knowledge base. Before booking, n8n checks that the slot is still free, and if it isn't, the agent is told so it can offer another. Saving the lead to Airtable, syncing it to GoHighLevel, and finding free slots are separate helper workflows, so the live tools and the post‑call flow share the same logic. After the call, ElevenLabs sends the transcript to a webhook, and its signature is verified before anything is trusted. A Gemini call analyst then sums up the call and updates the records, and any follow‑up email waits for a person to approve it in Slack."
+        caseStudy: "The ElevenLabs agent has three tools, check_availability, book_appointment, and create_lead, and each one calls an n8n webhook protected by a secret header. I kept the agent's rules strict: it says it's an AI, reads out at most three open times, never invents one, and only quotes price ranges from its knowledge base. Before booking, n8n checks that the slot is still free, and if it isn't, the agent is told so it can offer another. Saving the lead to Airtable, syncing it to GoHighLevel, and finding free slots are separate helper workflows, so the live tools and the post‑call flow share the same logic. After the call, ElevenLabs sends the transcript to a webhook, and its signature is verified before anything is trusted. A Gemini call analyst then looks up the caller's record, scores the lead, and adds the score to GoHighLevel as a tag and a note. If the caller didn't book, the follow‑up email offers up to three open times, and it waits for a person to approve it in Slack."
       },
       {
         title: "AI Art Director",
@@ -1730,7 +1730,7 @@ var PLATFORM_DATA = {
         before: ["Every product photo had to be briefed, styled, and generated one at a time", "Someone had to judge which result was strong enough to turn into a video", "There was no record of what had been generated or what had failed"],
         after: ["Uploading photos to a folder is the only manual step", "Gemini plans up to three styles from the photos and the folder description, then picks the best image for the video", "Every file is saved to a Completed folder, logged in Sheets, and summed up in Slack"],
         result: "A folder of product photos becomes finished images and a video without anyone briefing each step",
-        caseStudy: "The trigger was the first design question. Photos rarely arrive all at once, so instead of starting on the first upload, the workflow waits until the folder has been quiet for 5 minutes, with a 60‑minute cap so a slow upload can't hold it up forever. The folder description doubles as the creative brief, and if it's empty, Gemini chooses the direction from the photos. Because Gemini's plan drives everything after it, a Code step checks every answer and falls back to safe default prompts if the AI misfires. Magnific jobs take a while to finish, so a separate Wait for Task workflow tracks each one, and a failed job is logged and flagged in Slack instead of stopping the run."
+        caseStudy: "The trigger was the first design question. Photos rarely arrive all at once, so instead of starting on the first upload, the workflow waits until the folder has been quiet for 5 minutes, with a 60‑minute cap so a slow upload can't hold it up forever. The folder description doubles as the creative brief, and if it's empty, Gemini chooses the direction from the photos. Projects go in one of two folders: under AI, Gemini decides whether a video is worth making, and under Video one is always made, with photos named as start and end pairs turned into a video that moves from one to the other. Because Gemini's plan drives everything after it, a Code step checks every answer and falls back to safe default prompts if the AI misfires. Magnific jobs take a while to finish, so a separate Wait for Task workflow tracks each one, and a failed job is logged and flagged in Slack instead of stopping the run."
       },
       {
         title: "Creative Studio",
@@ -1746,13 +1746,13 @@ var PLATFORM_DATA = {
       {
         title: 'AI Inbox Triage & Routing',
         desc: "The same labeling and routing idea as my Make version, rebuilt in n8n with a Switch node and its built‑in Slack integration.",
-        tools: ['Webhook', 'Switch', 'Slack', 'Groq API', 'Edit Fields', 'JSON'],
+        tools: ['Webhook', 'Edit Fields', 'Basic LLM Chain', 'Groq Chat Model', 'Switch', 'Slack'],
         screenshots: [{ url: '/assets/img/d2d62b0ae8f5.webp', label: 'AI Classifier & Switch: Sales, Support, Spam' }],
         hasCaseStudy: true,
         before: ["Every message had to be opened before anyone knew if it mattered", "Sales inquiries sat in the same pile as promotional spam", "There was no way to see how much of the AI budget went to messages that didn't need a reply"],
         after: ["A Switch node sends each message down the right branch as soon as it arrives", "Only the Sales and Support branches generate a drafted reply", "Spam goes to Slack as a log entry, with no AI cost"],
         result: "Same cost split as the Make version: spam never reaches the reply step",
-        caseStudy: "n8n's Switch node works a lot like Make's Router, so the branching came together quickly. The tricky part was the data. Once the Groq request runs, its response replaces the original message data, so the sender, subject, and body are no longer in the current item. To use them further down the branch, I had to reference the earlier node by name. It's a small detail, but it's the kind of thing that breaks a first n8n build without an obvious error."
+        caseStudy: "n8n's Switch node works a lot like Make's Router, so the branching came together quickly. The tricky part was the data. Once the LLM chain runs, its output replaces the original message data, so the sender, subject, and body are no longer in the current item. To use them further down the branch, I had to reference the earlier node by name. It's a small detail, but it's the kind of thing that breaks a first n8n build without an obvious error."
       },
       {
         title: 'Invoice/Document Processing & Validation',
@@ -1767,8 +1767,8 @@ var PLATFORM_DATA = {
       },
       {
         title: 'AI Research Agent (RAG‑grounded)',
-        desc: "An AI agent that searches a small knowledge base before it answers, says so when the answer isn't there, and remembers earlier questions within the same conversation.",
-        tools: ['AI Agent', 'Vector Store', 'Embeddings', 'Groq Chat Model', 'Google Gemini', 'Simple Memory', 'Webhook'],
+        desc: "An AI agent that searches a small FAQ knowledge base (shipping, returns, warranty, hours, and pricing for a demo store) before it answers, says so when the answer isn't there, and remembers earlier questions within the same conversation.",
+        tools: ['Webhook', 'AI Agent', 'Groq Chat Model', 'Simple Vector Store', 'Gemini Embeddings', 'Simple Memory'],
         screenshots: [
           { url: '/assets/img/f8971dc5d336.webp', label: 'Load the Knowledge Base' },
           { url: '/assets/img/7eb71e754eea.webp', label: 'Research Agent' }
@@ -1777,7 +1777,7 @@ var PLATFORM_DATA = {
         before: ["Getting an answer depended on someone who knew the FAQ well", "A general AI chatbot could give a confident answer that was simply wrong", "Each question started from scratch, with no memory of the conversation"],
         after: ["Answers come from a knowledge base I loaded and control", "When the answer isn't covered, the agent says it doesn't know", "Follow‑up questions build on what was asked earlier in the session"],
         result: "The agent admits when it doesn't know instead of making something up",
-        caseStudy: "This build uses n8n's AI Agent node with a vector store connected as a search tool, so the agent looks things up before it answers instead of relying on the model's general knowledge. The first thing I tested was a question the FAQ doesn't cover, to make sure it would admit that rather than invent an answer. That's the main reason to ground an agent in real documents. For memory, the webhook payload includes a session ID, since a webhook on its own has no way of knowing which conversation a new message belongs to."
+        caseStudy: "This build uses n8n's AI Agent node with a vector store connected as a search tool, so the agent looks things up before it answers instead of relying on the model's general knowledge. The first thing I tested was a question the FAQ doesn't cover, to make sure it would admit that rather than invent an answer. That's the main reason to ground an agent in real documents. For memory, the webhook payload includes a session ID, since a webhook on its own has no way of knowing which conversation a new message belongs to. The memory keeps the last 10 exchanges of each conversation."
       }
     ]
   },
@@ -1792,65 +1792,65 @@ var PLATFORM_DATA = {
         tools: ["Tally", "Paths", "Looping", "Error Handling", "API by Zapier", "Delay", "Google Gemini", "Google Drive", "Google Sheets", "Slack", "Gmail"],
         screenshots: [{"url": "/assets/img/3d4bb3d8451e.webp", "label": "Intake Checks & Shared Folder"}, {"url": "/assets/img/c1f0d7561c66.webp", "label": "Reference Photo & Background Cutout"}, {"url": "/assets/img/0c3ea502b419.webp", "label": "Prompt Writing with a Gemini Fallback"}, {"url": "/assets/img/545008b25d97.webp", "label": "Image Jobs: Start, Check & Save"}, {"url": "/assets/img/f3e061c0fb94.webp", "label": "Video Jobs After the Images"}, {"url": "/assets/img/b4462548923e.webp", "label": "Save, Log & Deliver"}, {"url": "/assets/img/b1ba15df0ef0.webp", "label": "Tally Request Form"}],
         hasCaseStudy: true,
-        before: ["Every request meant back‑and‑forth to collect the brief and the photo", "A wrong upload was only noticed after time had been spent on it", "Choosing which images to turn into videos happened in scattered messages"],
+        before: ["Every request meant back‑and‑forth to collect the brief and the photo", "A wrong upload was only noticed after time had been spent on it", "Every AI job had to be checked on by hand until it finished"],
         after: ["A wrong photo or an empty request gets an email and ends the Zap cleanly", "Each image and video job is started, checked on a delay loop, then saved or flagged", "The team is told in Slack, and the customer gets a files‑ready email"],
         result: "The same multi‑step AI pipeline, running end to end inside one Zap",
-        caseStudy: "Zapier has no separate events scenario like my Make version, so the waiting happens inside the Zap. Each job is started through API by Zapier, then a loop waits, checks the job, and stops once it has completed or failed. A filter marks a job as failed straight away if it never got a task ID, so the loop doesn't wait on something that will never finish. The Gemini prompt step sits inside an error handler that sets fallback prompts if it fails. Splitting the Zap into clear branches and loops is what keeps a build this long readable."
+        caseStudy: "Zapier has no separate events scenario like my Make version, so the waiting happens inside the Zap. Up to three jobs run at once. Each one is started through API by Zapier, then a loop waits 20 seconds, checks the job, and stops once it has completed or failed, giving up after about 15 minutes. A filter marks a job as failed straight away if it never got a task ID, so the loop doesn't wait on something that will never finish. The Gemini prompt step sits inside an error handler that sets fallback prompts if it fails. There's no reviewer step in this version, so every finished image is animated. Splitting the Zap into clear branches and loops is what keeps a build this long readable."
       },
       {
         title: "Client Onboarding",
-        desc: "A Tally onboarding form that creates a shared client folder, writes a kickoff summary with Gemini, logs the client, alerts the team, and sends a welcome email.",
+        desc: "A Tally onboarding form that creates a shared client folder, writes a kickoff summary and three follow‑up questions with Gemini, logs the client, alerts the team, and sends a welcome email.",
         tools: ["Tally", "Google Drive", "Google Gemini", "Error Handling", "Paths", "Google Sheets", "Slack", "Gmail"],
         screenshots: [{"url": "/assets/img/7386a8c5ccb5.webp", "label": "Client Folder Setup & Sharing"}, {"url": "/assets/img/28146584d99e.webp", "label": "Kickoff Summary & Welcome Email"}, {"url": "/assets/img/0da3c7e3dccb.webp", "label": "Tally Onboarding Form"}],
         hasCaseStudy: true,
         before: ["New client details arrived by email and were copied around by hand", "Every client needed a folder created and shared as a separate task", "The team heard about new clients whenever someone happened to mention it"],
-        after: ["Each submission creates a client folder and shares it with the client's email", "Gemini turns the project brief into a kickoff summary for the team", "The client is logged in Sheets, the team is told in Slack, and the client gets a welcome email"],
+        after: ["Each submission creates a client folder and shares it with the client's email", "Gemini turns the brief into a kickoff summary, a list of deliverables, and three questions for the client", "The client is logged in Sheets, the team is told in Slack, and the client gets a welcome email with the folder link and the questions"],
         result: "A new client is set up, logged, and welcomed moments after submitting the form",
-        caseStudy: "I designed this one around steps that can fail without breaking the whole onboarding. Sharing the folder can fail if the email address is wrong, so that step sits inside error handling that records the failure and carries on. The Gemini summary is wrapped the same way, so a slow or failed AI call never stops the client from being logged and welcomed. The welcome email only goes out when an email address is available."
+        caseStudy: "I designed this one around steps that can fail without breaking the whole onboarding. Sharing the folder can fail if the email address is wrong, so that step sits inside error handling that records the failure and carries on. The Gemini step is wrapped the same way. If it fails, the email uses three default questions, so the client is still logged, welcomed, and asked something useful. The welcome email only goes out when an email address is available."
       },
       {
         title: "Video Revision & Delivery Tracker",
-        desc: "Clients review a video version on a Tally form and either approve it or request changes. Revision notes become a checklist with Gemini, every decision is logged, and the client gets an email back.",
+        desc: "Clients review a video version on a Tally form and either approve it or request changes. Revision notes become a prioritized checklist with Gemini, every decision is logged, and the client gets an email back.",
         tools: ["Tally", "Paths", "Google Gemini", "Error Handling", "Google Sheets", "Slack", "Gmail"],
         screenshots: [{"url": "/assets/img/7b4f6bc7a0fc.webp", "label": "Review Decision & Revision Checklist"}, {"url": "/assets/img/090868ef384e.webp", "label": "Tracker Log & Client Email"}, {"url": "/assets/img/9cec7c925a23.webp", "label": "Tally Revision Request Form"}],
         hasCaseStudy: true,
         before: ["Revision feedback came in scattered across emails and messages", "Notes had to be turned into a to‑do list by hand before editing", "It was hard to see which version of which video had been approved"],
-        after: ["Every review comes through one form, tied to a project, a video, and a version", "Revision notes are turned into a checklist with Gemini", "Each decision is logged in a tracker sheet, posted in Slack, and confirmed to the client by email"],
+        after: ["Every review comes through one form, tied to a project, a video, and a version", "Gemini turns the notes into a numbered checklist and rates the priority as High, Medium, or Low", "Each decision is logged with the next version number, posted in Slack, and confirmed to the client by email"],
         result: "Every video's review history lives in one sheet, version by version",
-        caseStudy: "I built this for the kind of feedback video editors deal with every day, often one long message. The form asks for timestamps, such as 0:12 swap the music, and Gemini turns the notes into a checklist for the edit. The checklist only runs when the video isn't approved and notes were actually given, so approvals skip the AI step entirely. Like the onboarding Zap, the Gemini step is wrapped in error handling, so the decision is still logged and the client still hears back if the AI call fails."
+        caseStudy: "I built this for the kind of feedback video editors deal with every day, often one long message. The form asks for timestamps, such as 0:12 swap the music, and Gemini turns the notes into a checklist for the edit. The checklist only runs when the video isn't approved and notes were actually given, so approvals skip the AI step entirely. Like the onboarding Zap, the Gemini step is wrapped in error handling. If it fails, the notes are split into a checklist line by line, so the decision is still logged and the client still gets their list of changes."
       },
       {
         title: 'AI Inbox Triage & Routing',
-        desc: "Labels each incoming message as Sales, Support, or Spam, then uses Paths to draft a reply and alert the right Slack channel. Spam skips the reply step entirely.",
-        tools: ['Webhooks by Zapier', 'Paths', 'Slack', 'Custom Request', 'Groq API'],
+        desc: "Labels each incoming message as Sales, Support, or Spam, then uses Paths to draft a reply and post it to Slack. Spam skips the reply step entirely.",
+        tools: ['Webhooks by Zapier', 'Groq', 'Paths', 'Slack'],
         screenshots: [{ url: '/assets/img/7983443566f3.webp', label: 'AI Classifier & Paths: Sales, Support, Spam' }],
         hasCaseStudy: true,
         before: ["Every message had to be opened before anyone knew if it mattered", "Sales inquiries sat in the same pile as promotional spam", "There was no way to see how much of the AI budget went to messages that didn't need a reply"],
         after: ["Paths send each message down the right branch based on its label", "Only Sales and Support messages get a drafted reply", "Spam is logged without any AI cost"],
         result: "Same cost split as the other versions, built with Zapier's Paths",
-        caseStudy: "The biggest problem here came from the AI request itself. Zapier's standard Webhooks POST action can't send a nested JSON body properly, and it quietly breaks the arrays the Groq API expects. Switching to Custom Request fixed it, because it lets you paste the full JSON body as one block. Without that change, every request fails without a clear reason, and it's an easy trap to fall into the first time you connect Zapier to an API like this."
+        caseStudy: "The first Groq step has one job: read the sender, subject, and message, and reply with a single word, Sales, Support, or Spam. Its output is capped at 60 tokens, so the label stays clean enough for Paths to match without any cleanup. Sales and Support each get their own Groq step that drafts a reply, and Spam goes straight to a short Slack note with no AI call at all. Every message ends up in one Slack channel, so the team sees the label and the draft side by side in one place."
       },
       {
         title: 'Invoice/Document Processing & Validation',
         desc: "Checks each invoice against a Google Sheets record and routes it as approved, mismatched, or missing, using simple logic with no AI involved.",
-        tools: ['Google Sheets', 'Code by Zapier', 'Paths', 'Webhooks by Zapier'],
+        tools: ['Webhooks by Zapier', 'Google Sheets', 'Code by Zapier', 'Paths', 'Slack'],
         screenshots: [{ url: '/assets/img/020a6c6962f5.webp', label: 'PO Lookup, Code Check & Paths' }],
         hasCaseStudy: true,
         before: ["Someone compared every invoice to its PO by hand", "Mismatches were only caught if someone happened to notice", "There was no record of what got approved or when"],
-        after: ["Every invoice is checked against the sheet as soon as it arrives", "Mismatches are flagged in Slack right away", "Approved invoices are logged automatically"],
+        after: ["Every invoice is checked against the sheet as soon as it arrives", "Mismatches are flagged in Slack right away", "Approved invoices are logged to a sheet and confirmed in Slack"],
         result: "No AI needed here. A lookup and a comparison handle the whole job",
-        caseStudy: "This one runs on a Google Sheets lookup and Paths, with no code step needed for the comparison. The thing I paid attention to was the order of the Paths. The Missing path is checked first, because once you know the record exists, every later path can compare amounts without checking again. Putting it anywhere else would have meant repeating the same check in every branch."
+        caseStudy: "A Google Sheets lookup finds the PO, then a short Code by Zapier step does the comparison and returns one status. If the PO has no expected amount, the status is missing. If the amounts differ by more than one cent, it's a discrepancy. Otherwise it's valid. Each Path only has to check that single status, so the rules live in one place instead of being repeated in every branch. Valid invoices are added to an approved sheet and confirmed in Slack, and mismatches and missing POs each get their own Slack alert."
       },
       {
         title: 'Multi‑Path Support Ticket Router',
-        desc: "Filters out obvious noise, scores each remaining ticket for urgency and topic, and sends urgent issues to a different Slack channel than routine ones.",
+        desc: "Filters out unsubscribe requests, scores each remaining ticket for urgency and topic, posts High and Medium tickets to Slack, and logs Low ones to a Google Sheet.",
         tools: ['Filter', 'Code by Zapier', 'Paths', 'Webhooks by Zapier', 'Slack', 'Google Sheets'],
         screenshots: [{ url: '/assets/img/e0e9d4930d66.webp', label: 'Filter, Priority Score & Paths: High, Medium, Low' }],
         hasCaseStudy: true,
         before: ["Every ticket was treated the same, urgent or not", "Unsubscribe requests and other noise still took up space in the queue", "Sorting by topic meant reading every ticket first"],
-        after: ["A Filter step removes obvious noise before anything else runs", "A short JavaScript step scores each ticket for priority and category", "Urgent tickets go to one Slack channel and routine ones go to another"],
+        after: ["A Filter step removes unsubscribe requests before anything else runs", "A short JavaScript step sets a priority (High, Medium, or Low) and a category (Billing, Technical, or General)", "High and Medium tickets are posted to Slack with their priority and category, and Low ones are logged to a sheet"],
         result: "Keyword rules handle all the sorting, with no AI model involved",
-        caseStudy: "I built this one to show that good routing doesn't always need AI. A Code by Zapier step checks each ticket against two keyword lists, one for urgency and one for topic, and uses the matches to set a priority and a category. Before that, a Filter step drops unsubscribe requests and similar noise. It's the least AI‑heavy project here, and I included it on purpose, because knowing when plain logic is enough is part of the job. It's faster, it costs nothing to run, and it's easy to explain."
+        caseStudy: "I built this one to show that good routing doesn't always need AI. A Code by Zapier step checks each ticket against two keyword lists, one for urgency and one for topic, and uses the matches to set a priority and a category. Urgent words like refund or not working make a ticket High, softer ones like question or help make it Medium, and everything else is Low. Before that, a Filter step drops unsubscribe requests. It's the least AI‑heavy project here, and I included it on purpose, because knowing when plain logic is enough is part of the job. It's faster, it costs nothing to run, and it's easy to explain."
       }
     ]
   },
@@ -1870,9 +1870,9 @@ var PLATFORM_DATA = {
         ],
         hasCaseStudy: true,
         before: ["A lead's first reply depended on someone being free to answer", "Leads who went quiet were easy to forget", "Booked appointments had to be moved on the pipeline by hand"],
-        after: ["Every form submission gets an instant text and email", "Quiet leads trigger a team alert, then a follow‑up text if they stay quiet", "Booking an appointment updates the opportunity and the pipeline automatically"],
+        after: ["Every form submission gets an instant text and email", "Leads nobody has contacted trigger a team alert, and anyone who still hasn't booked gets a follow‑up text", "Booking an appointment updates the opportunity and the pipeline automatically"],
         result: "No new lead waits on a person for their first reply",
-        caseStudy: "When someone fills out the form, they get a text and an email right away. The workflow then waits and checks for a Contacted tag. If the tag still isn't there, it alerts the team so someone can reach out personally. If the lead still hasn't booked after another wait, it sends one more text before letting them go. A separate trigger watches for booked appointments and creates or updates the opportunity, which moves the lead to Estimate Scheduled on the pipeline board. No AI here, just tags and wait steps."
+        caseStudy: "When someone fills out the form, they get a text and an email right away. After a wait, a Condition checks for a Contacted tag. If it isn't there, the team gets an alert so someone can reach out personally. Either way, after another wait the workflow checks for a Booked tag: leads who still haven't booked get one more text, and the rest are tagged and left alone. A separate trigger watches for booked appointments, creates or updates the opportunity, and adds a tag, which moves the lead to Estimate Scheduled on the pipeline board. No AI here, just tags, waits, and conditions."
       },
       {
         title: 'Missed Call Text‑Back',
@@ -1883,11 +1883,11 @@ var PLATFORM_DATA = {
         before: ["A missed call got no response at all", "People who called after hours heard nothing until the next day", "There was no record of the call until someone followed up"],
         after: ["Every missed call gets a text back within moments", "The message changes depending on whether the office is open", "The caller is added as an opportunity automatically"],
         result: "Missed calls get a reply, whether it's midday or midnight",
-        caseStudy: "Unlike my other two GHL builds, this one branches on the time of day instead of tags. After a missed call, the workflow waits briefly, then a Condition step checks whether the call came in during business hours. Each branch sends its own text, creates the opportunity, and notifies the team. I also added a third branch for calls that don't match either condition, such as one that lands exactly on the cutoff time, so nothing falls through the gap."
+        caseStudy: "Unlike my other two GHL builds, this one branches on the time of day instead of tags. After a missed call, the workflow waits briefly, then a Condition step checks whether the call came in during business hours. Business hours run from 9:00 AM to 5:45 PM. Each branch sends its own text, notifies the team, and creates or updates the opportunity. I also added a fallback branch for any call that doesn't match either time check, so no caller is left without a reply."
       },
       {
         title: 'Pipeline‑to‑Sheet Lead Sync',
-        desc: "Watches for pipeline stage changes in GoHighLevel and writes the lead's details into a Google Sheet, so there's always an up‑to‑date copy outside the CRM.",
+        desc: "Watches for pipeline stage changes in GoHighLevel and writes the lead's name, contact details, flooring type, timeline, and source into a Google Sheet, so there's always an up‑to‑date copy outside the CRM.",
         tools: ['Zapier', 'LeadConnector', 'Google Sheets', 'Pipeline Triggers'],
         screenshots: [
           { url: '/assets/img/e5ea4d87a7d3.webp', label: 'Lead Automation Workflow' },
@@ -1898,7 +1898,7 @@ var PLATFORM_DATA = {
         before: ["Lead data only existed inside the CRM", "Checking pipeline progress meant logging into GoHighLevel", "Sharing leads with anyone else meant exporting or retyping them"],
         after: ["Every stage change sends the lead's details to a live spreadsheet", "Anyone with the sheet link can see current leads without a GHL login", "Data is entered once in GHL, and the sheet stays in sync"],
         result: "The CRM's lead data now has a live, shareable copy in Google Sheets",
-        caseStudy: "This build is more about connecting two tools than complex logic. Zapier's LeadConnector trigger watches for a stage change in GoHighLevel, and a Google Sheets action adds the lead's details as a new row. I kept it to two steps with no branching, because the job is reliable syncing and nothing more. In practice, it means an owner can share leads with a subcontractor or a reporting sheet without handing out access to their CRM."
+        caseStudy: "This build is more about connecting two tools than complex logic. Zapier's LeadConnector trigger watches for a stage change in GoHighLevel, and a Google Sheets action adds the lead's details as a new row. I kept it to two steps with no branching, because the job is reliable syncing and nothing more. On the GoHighLevel side, the lead workflow creates the opportunity the moment the form is submitted, so every new lead is on the pipeline from the start. In practice, it means an owner can share leads with a subcontractor or a reporting sheet without handing out access to their CRM."
       }
     ]
   }
